@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tu y Yo 💕</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg,#2b001f,#4b0033,#000000);
+    color:white;
+    text-align:center;
+}
+
+/* Carta */
+.card{
+    margin:60px auto;
+    padding:40px;
+    max-width:600px;
+    background:rgba(255,255,255,0.08);
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+}
+
+/* Contenedor del reproductor */
+.music-section{
+    margin-top:60px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:40px;
+}
+
+/* 🎵 Disco circular */
+.player{
+    width:260px;
+    height:260px;
+    border-radius:50%;
+    overflow:hidden;
+    border:6px solid #ff4da6;
+    box-shadow:0 0 35px #ff4da6;
+    animation: spin 8s linear infinite;
+    animation-play-state: paused;
+}
+
+.player img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* Animación */
+@keyframes spin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+/* Texto lateral */
+.side-text{
+    font-size:28px;
+    color:#ff6aa5;
+    text-shadow:0 0 15px #ff4da6;
+}
+
+/* Botón */
+button{
+    margin-top:40px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#ff4da6;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:0 0 20px #ff4da6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Tu y Yo 💞</h1>
+    <p>Para <b style="color:#ff6aa5;">Elizabeth</b></p>
+    <p>
+        Hoy quiero decirte que hoy Viernes 13 mi mundo contigo 
+        es mucho mejor, cuando converso contigo y 
+        cuando nos elegimos.
+    </p>
+    <p>
+        Si este dia es especial es porque tú existes.
+       Feliz viernes 13, mi vida.
+       Que lo único que nos persiga hoy… sea la felicidad. ❤️✨
+    </p>
+</div>
+
+<div class="music-section">
+
+    <!-- Disco con imagen dentro -->
+    <div class="player" id="disc">
+        <img src="imaj/ella.jpeg" alt="Imagen romántica">
+    </div>
+
+    <!-- Texto al costado -->
+    <div class="side-text">
+        Feliz <br> Viernes 13 💘
+    </div>
+
+</div>
+
+<button onclick="playMusic()">Reproducir nuestra canción 💕</button>
+
+<audio id="music" loop>
+    <source src="music/Viernes13.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function playMusic(){
+    const music = document.getElementById("music");
+    const disc = document.getElementById("disc");
+
+    music.play();
+    disc.style.animationPlayState = "running";
+}
+</script>
+
+</body>
+</html>
+

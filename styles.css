@@ -1,0 +1,193 @@
+﻿:root {
+  --ink: #1a0f1c;
+  --rose: #d64c7f;
+  --peach: #ffb199;
+  --cream: #fff2ea;
+  --midnight: #120a1f;
+  --glow: rgba(255, 183, 200, 0.45);
+  --card: rgba(255, 248, 244, 0.92);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Garamond", "Palatino Linotype", "Book Antiqua", serif;
+  background: radial-gradient(circle at top, #2a1137, #120a1f 55%, #0a0712 100%);
+}
+
+.sky {
+  position: relative;
+  min-height: 100vh;
+  padding: 4rem 1.5rem 6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  width: 540px;
+  height: 540px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow), transparent 70%);
+  top: -120px;
+  right: -80px;
+  filter: blur(10px);
+}
+
+.constellation {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#ffffff 1px, transparent 1px);
+  background-size: 120px 120px;
+  opacity: 0.16;
+}
+
+.card {
+  position: relative;
+  max-width: 820px;
+  background: var(--card);
+  border-radius: 28px;
+  padding: 3rem 3.5rem 3.5rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(10px);
+  animation: floatIn 1.2s ease forwards;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.date {
+  font-size: 0.95rem;
+  letter-spacing: 0.12rem;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+  color: #6f2f52;
+}
+
+h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(2.3rem, 3vw, 3.2rem);
+  line-height: 1.05;
+  color: #3b1026;
+}
+
+h1 .line {
+  display: block;
+}
+
+.sub {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #5c2b44;
+}
+
+.message p {
+  font-size: 1.15rem;
+  line-height: 1.75;
+  margin: 0 0 1.2rem;
+}
+
+.name {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 12px;
+  background: rgba(255, 177, 153, 0.25);
+  border: 1px dashed rgba(214, 76, 127, 0.4);
+}
+
+.signature {
+  font-style: italic;
+  color: #7a3156;
+}
+
+.ritual {
+  margin: 2rem 0 2.5rem;
+  padding: 1.5rem 1.8rem;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255, 189, 173, 0.6), rgba(255, 228, 214, 0.6));
+}
+
+.ritual h2,
+.code h2 {
+  margin: 0 0 0.8rem;
+  font-size: 1.4rem;
+  color: #4b1431;
+}
+
+.ritual ol {
+  margin: 0 0 1.2rem;
+  padding-left: 1.2rem;
+  line-height: 1.7;
+}
+
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 0.7rem 1.8rem;
+  font-size: 1rem;
+  color: #fff;
+  background: linear-gradient(120deg, var(--rose), #a93468);
+  cursor: pointer;
+  box-shadow: 0 12px 24px rgba(214, 76, 127, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(214, 76, 127, 0.4);
+}
+
+.promise {
+  margin-top: 1rem;
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  background: #fff7f2;
+  font-weight: 600;
+  color: #5c2b44;
+}
+
+.code pre {
+  background: var(--midnight);
+  color: #ffe8f0;
+  padding: 1.4rem;
+  border-radius: 18px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.95rem;
+  overflow-x: auto;
+}
+
+.note {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  color: #6b304d;
+}
+
+@keyframes floatIn {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 720px) {
+  .card {
+    padding: 2.4rem 2rem 2.6rem;
+  }
+
+  .message p {
+    font-size: 1.05rem;
+  }
+}
